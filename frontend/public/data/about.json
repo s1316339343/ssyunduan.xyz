@@ -44,13 +44,23 @@
       "visible": true
     },
     {
+      "id": 9,
+      "title": "2026年全国大学生计算机应用能力与数字素养大赛校赛三等奖",
+      "issuer": "沧州交通学院",
+      "awardedAt": "2026-11-26",
+      "imageUrl": "/uploads/89f49872c4834c9e84d31c81a9724708.jpg",
+      "description": "2026年全国大学生计算机应用能力与数字素养大赛校赛三等奖",
+      "priority": 89,
+      "visible": true
+    },
+    {
       "id": 7,
-      "title": "2026年华北五省（市、自治区）及港澳台大学生计算机应用大赛二等奖",
+      "title": "2026年华北五省（市、自治区）及港澳台大学生计算机应用大赛校赛二等奖",
       "issuer": "沧州交通学院",
       "awardedAt": "2026-10-26",
       "imageUrl": "/uploads/63ad2a48b03a4984a7f3a1fcfb8cc8ae.jpg",
-      "description": "2026年华北五省（市、自治区）及港澳台大学生计算机应用大赛省级二等奖",
-      "priority": 89,
+      "description": "2026年华北五省（市、自治区）及港澳台大学生计算机应用大赛校赛二等奖",
+      "priority": 88,
       "visible": true
     },
     {
@@ -60,7 +70,7 @@
       "awardedAt": "2026-11-02",
       "imageUrl": "/uploads/2c8f2b48935c46ceabf629d05d026fed.jpg",
       "description": "HarmonyOS 应用开发者基础认证。",
-      "priority": 88,
+      "priority": 80,
       "visible": true
     },
     {
@@ -91,6 +101,16 @@
       "imageUrl": "/honors/tdsql.jpg",
       "description": "完成 AI 驱动的 TDSQL-C Serverless 数据库技术实战营。",
       "priority": 10,
+      "visible": true
+    },
+    {
+      "id": 8,
+      "title": "2026年华北五省（市、自治区）及港澳台大学生计算机应用大赛省赛二等奖·预计27年3月份颁发",
+      "issuer": "华北五省赛事机构",
+      "awardedAt": "2026-10-26",
+      "imageUrl": "",
+      "description": "",
+      "priority": 0,
       "visible": true
     }
   ]

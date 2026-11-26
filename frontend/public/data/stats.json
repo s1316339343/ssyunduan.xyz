@@ -3,53 +3,13 @@
   "tags": 41,
   "categories": 3,
   "words": 38386,
-  "todayVisits": 2,
-  "monthVisits": 8,
-  "totalVisits": 21,
-  "todayViews": 2,
-  "monthViews": 11,
-  "totalViews": 33,
+  "todayVisits": 1,
+  "monthVisits": 9,
+  "totalVisits": 22,
+  "todayViews": 1,
+  "monthViews": 12,
+  "totalViews": 34,
   "visitTrend": [
-    {
-      "date": "2026-10-20",
-      "pv": 2,
-      "uv": 2
-    },
-    {
-      "date": "2026-10-21",
-      "pv": 0,
-      "uv": 0
-    },
-    {
-      "date": "2026-10-22",
-      "pv": 14,
-      "uv": 5
-    },
-    {
-      "date": "2026-10-23",
-      "pv": 0,
-      "uv": 0
-    },
-    {
-      "date": "2026-10-24",
-      "pv": 2,
-      "uv": 2
-    },
-    {
-      "date": "2026-10-25",
-      "pv": 0,
-      "uv": 0
-    },
-    {
-      "date": "2026-10-26",
-      "pv": 1,
-      "uv": 1
-    },
-    {
-      "date": "2026-10-27",
-      "pv": 0,
-      "uv": 0
-    },
     {
       "date": "2026-10-28",
       "pv": 0,
@@ -159,6 +119,46 @@
       "date": "2026-11-18",
       "pv": 2,
       "uv": 2
+    },
+    {
+      "date": "2026-11-19",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-20",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-21",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-22",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-23",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-24",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-25",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-26",
+      "pv": 1,
+      "uv": 1
     }
   ],
   "monthlyArticles": [
