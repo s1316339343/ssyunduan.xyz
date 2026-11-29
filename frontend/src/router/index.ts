@@ -17,6 +17,7 @@ const router = createRouter({
     },
     { path: '/stats', name: 'stats', component: () => import('../views/StatsView.vue'), meta: { title: '统计' } },
     { path: '/moments', name: 'moments', component: () => import('../views/MomentsView.vue'), meta: { title: '随笔' } },
+    { path: '/progress', name: 'progress', component: () => import('../views/ProgressView.vue'), meta: { title: '考研进度' } },
     { path: '/gallery', name: 'gallery', component: () => import('../views/GalleryView.vue'), meta: { title: '相册' } },
     { path: '/friends', name: 'friends', component: () => import('../views/FriendsView.vue'), meta: { title: '友链' } },
     { path: '/guestbook', name: 'guestbook', component: () => import('../views/GuestbookView.vue'), meta: { title: '留言板' } },

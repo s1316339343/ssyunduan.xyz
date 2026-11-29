@@ -17,8 +17,13 @@ import type {
   MomentPayload,
   Photo,
   PhotoPayload,
+  ProgressData,
+  ProgressEntryPayload,
+  ProgressProfile,
+  ProgressProfilePayload,
   SiteInfo,
   Stats,
+  StudyProgress,
 } from '../types'
 import { backendAvailable, detectBackend, STATIC_NOTICE } from '../stores/runtime'
 
@@ -185,6 +190,9 @@ export const api = {
   about: async () =>
     (await backendUp()) ? request<AboutData>('/about') : staticJson<AboutData>('about'),
 
+  progress: async () =>
+    (await backendUp()) ? request<ProgressData>('/progress') : staticJson<ProgressData>('progress'),
+
   login: (payload: { username: string; password: string }) =>
     mutate<AuthResult>('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
 
@@ -244,6 +252,15 @@ export const api = {
   updateChangelog: (id: number, payload: ChangelogPayload) =>
     mutate<ChangelogEntry>(`/admin/changelog/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteChangelog: (id: number) => mutate<{ ok: boolean }>(`/admin/changelog/${id}`, { method: 'DELETE' }),
+
+  adminProgress: () => mutate<ProgressData>('/admin/progress'),
+  updateProgressProfile: (payload: ProgressProfilePayload) =>
+    mutate<ProgressProfile>('/admin/progress/profile', { method: 'PUT', body: JSON.stringify(payload) }),
+  createProgress: (payload: ProgressEntryPayload) =>
+    mutate<StudyProgress>('/admin/progress', { method: 'POST', body: JSON.stringify(payload) }),
+  updateProgress: (id: number, payload: ProgressEntryPayload) =>
+    mutate<StudyProgress>(`/admin/progress/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  deleteProgress: (id: number) => mutate<{ ok: boolean }>(`/admin/progress/${id}`, { method: 'DELETE' }),
 
   adminAbout: () => mutate<AboutData>('/admin/about'),
   updateAbout: (payload: AboutProfilePayload) =>

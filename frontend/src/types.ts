@@ -70,6 +70,39 @@ export interface HonorPayload {
   visible: boolean
 }
 
+export interface ProgressProfile {
+  examCode: string
+  subjects: string
+  motto: string
+}
+
+export interface StudyProgress {
+  id: number
+  studyDate: string
+  title: string
+  subject: string
+  round: number
+  note: string
+  completed: boolean
+  createdAt: string
+}
+
+export interface ProgressData {
+  profile: ProgressProfile
+  entries: StudyProgress[]
+}
+
+export interface ProgressEntryPayload {
+  studyDate: string
+  title: string
+  subject: string
+  round: number
+  note: string
+  completed: boolean
+}
+
+export type ProgressProfilePayload = ProgressProfile
+
 export interface Article {
   id: number
   slug: string

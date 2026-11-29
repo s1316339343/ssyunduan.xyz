@@ -16,6 +16,7 @@ import {
   PenLine,
   Search,
   Settings,
+  Target,
   UserPlus,
   X,
 } from 'lucide-vue-next'
@@ -38,6 +39,7 @@ const nav = [
   { label: '博文', to: '/blog', icon: BookOpen, color: '#ef8f6a' },
   { label: '统计', to: '/stats', icon: BarChart3, color: '#57b98b' },
   { label: '随笔', to: '/moments', icon: PenLine, color: '#4f9fdb' },
+  { label: '考研进度', to: '/progress', icon: Target, color: '#d79a57' },
   { label: '相册', to: '/gallery', icon: Images, color: '#c48b6a' },
   { label: '友链', to: '/friends', icon: Link2, color: '#de7d8e' },
   { label: '留言板', to: '/guestbook', icon: MessageCircle, color: '#3fbf9c' },

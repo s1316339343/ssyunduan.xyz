@@ -17,6 +17,7 @@ const endpoints = {
   friends: '/friends',
   messages: '/messages',
   about: '/about',
+  progress: '/progress',
   stats: '/stats',
 }
 

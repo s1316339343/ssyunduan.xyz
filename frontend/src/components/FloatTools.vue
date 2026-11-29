@@ -13,6 +13,7 @@ const links = [
   { label: '博文', to: '/blog' },
   { label: '统计', to: '/stats' },
   { label: '随笔', to: '/moments' },
+  { label: '考研进度', to: '/progress' },
   { label: '相册', to: '/gallery' },
   { label: '友链', to: '/friends' },
   { label: '留言板', to: '/guestbook' },

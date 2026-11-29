@@ -23,6 +23,7 @@ const year = new Date().getFullYear()
         <div class="footer-links">
           <RouterLink to="/blog">博文</RouterLink>
           <RouterLink to="/moments">随笔</RouterLink>
+          <RouterLink to="/progress">考研进度</RouterLink>
           <RouterLink to="/gallery">相册</RouterLink>
           <RouterLink to="/friends">友链</RouterLink>
           <RouterLink to="/guestbook">留言板</RouterLink>

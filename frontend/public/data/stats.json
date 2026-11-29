@@ -3,28 +3,13 @@
   "tags": 41,
   "categories": 3,
   "words": 38386,
-  "todayVisits": 1,
-  "monthVisits": 9,
-  "totalVisits": 22,
-  "todayViews": 1,
-  "monthViews": 12,
-  "totalViews": 34,
+  "todayVisits": 2,
+  "monthVisits": 11,
+  "totalVisits": 24,
+  "todayViews": 2,
+  "monthViews": 14,
+  "totalViews": 36,
   "visitTrend": [
-    {
-      "date": "2026-10-28",
-      "pv": 0,
-      "uv": 0
-    },
-    {
-      "date": "2026-10-29",
-      "pv": 1,
-      "uv": 1
-    },
-    {
-      "date": "2026-10-30",
-      "pv": 0,
-      "uv": 0
-    },
     {
       "date": "2026-10-31",
       "pv": 0,
@@ -159,6 +144,21 @@
       "date": "2026-11-26",
       "pv": 1,
       "uv": 1
+    },
+    {
+      "date": "2026-11-27",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-28",
+      "pv": 0,
+      "uv": 0
+    },
+    {
+      "date": "2026-11-29",
+      "pv": 2,
+      "uv": 2
     }
   ],
   "monthlyArticles": [

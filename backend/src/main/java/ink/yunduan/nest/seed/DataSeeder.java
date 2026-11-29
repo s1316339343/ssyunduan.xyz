@@ -2,9 +2,11 @@ package ink.yunduan.nest.seed;
 
 import ink.yunduan.nest.domain.AboutProfile;
 import ink.yunduan.nest.domain.Honor;
+import ink.yunduan.nest.domain.ProgressProfile;
 import ink.yunduan.nest.domain.SiteUser;
 import ink.yunduan.nest.repo.AboutProfileRepository;
 import ink.yunduan.nest.repo.HonorRepository;
+import ink.yunduan.nest.repo.ProgressProfileRepository;
 import ink.yunduan.nest.repo.SiteUserRepository;
 import ink.yunduan.nest.service.AuthService;
 import org.springframework.boot.CommandLineRunner;
@@ -24,17 +26,20 @@ public class DataSeeder implements CommandLineRunner {
     private final SiteUserRepository users;
     private final AboutProfileRepository profiles;
     private final HonorRepository honors;
+    private final ProgressProfileRepository progressProfiles;
     private final AuthService authService;
 
     public DataSeeder(
             SiteUserRepository users,
             AboutProfileRepository profiles,
             HonorRepository honors,
+            ProgressProfileRepository progressProfiles,
             AuthService authService
     ) {
         this.users = users;
         this.profiles = profiles;
         this.honors = honors;
+        this.progressProfiles = progressProfiles;
         this.authService = authService;
     }
 
@@ -72,6 +77,18 @@ public class DataSeeder implements CommandLineRunner {
         }
 
         seedAbout();
+        seedProgress();
+    }
+
+    private void seedProgress() {
+        if (progressProfiles.findFirstByOrderByIdAsc().isPresent()) {
+            return;
+        }
+        ProgressProfile profile = new ProgressProfile();
+        profile.setExamCode("22408");
+        profile.setSubjects("数学二 · 英语二 · 408");
+        profile.setMotto("把每一天的进度，攒成上岸的路。");
+        progressProfiles.save(profile);
     }
 
     private void seedAbout() {

@@ -7,6 +7,7 @@ import {
   Camera,
   Eye,
   FileText,
+  GraduationCap,
   ImagePlus,
   Images,
   KeyRound,
@@ -43,10 +44,14 @@ import type {
   MomentPayload,
   Photo,
   PhotoPayload,
+  ProgressData,
+  ProgressEntryPayload,
+  ProgressProfilePayload,
+  StudyProgress,
 } from '../types'
 import { formatDate, relativeTime } from '../utils/format'
 
-type TabKey = 'articles' | 'moments' | 'friends' | 'photos' | 'visits' | 'about' | 'messages' | 'account'
+type TabKey = 'articles' | 'moments' | 'progress' | 'friends' | 'photos' | 'visits' | 'about' | 'messages' | 'account'
 
 const route = useRoute()
 const router = useRouter()
@@ -73,6 +78,7 @@ const coverChoices = [
 const tabs = [
   { key: 'articles' as const, label: '文章', icon: FileText },
   { key: 'moments' as const, label: '随笔', icon: PenLine },
+  { key: 'progress' as const, label: '考研进度', icon: GraduationCap },
   { key: 'friends' as const, label: '友链', icon: Link2 },
   { key: 'photos' as const, label: '相册', icon: Images },
   { key: 'visits' as const, label: '访问统计', icon: Eye },
@@ -115,6 +121,23 @@ const momentForm = reactive({
   images: '',
 })
 const momentEditing = ref(false)
+
+const progressEntries = ref<StudyProgress[]>([])
+const progressProfile = reactive<ProgressProfilePayload>({
+  examCode: '22408',
+  subjects: '数学二 · 英语二 · 408',
+  motto: '把每一天的进度，攒成上岸的路。',
+})
+const progressForm = reactive({
+  id: null as number | null,
+  studyDate: localToday(),
+  title: '',
+  subject: '数学二',
+  round: 1,
+  note: '',
+  completed: true,
+})
+const progressEditing = ref(false)
 
 const friendForm = reactive({
   id: null as number | null,
@@ -216,6 +239,7 @@ const stats = computed(() => ({
 function tabCount(key: TabKey): number {
   if (key === 'articles') return articles.value.length
   if (key === 'moments') return moments.value.length
+  if (key === 'progress') return progressEntries.value.length
   if (key === 'friends') return friends.value.length
   if (key === 'photos') return photos.value.length
   if (key === 'about') return honors.value.length
@@ -228,13 +252,14 @@ async function loadAll() {
   loading.value = true
   error.value = ''
   try {
-    const [articleData, momentData, friendData, photoData, messageData, aboutData] = await Promise.all([
+    const [articleData, momentData, friendData, photoData, messageData, aboutData, progressData] = await Promise.all([
       api.adminArticles(),
       api.adminMoments(),
       api.adminFriends(),
       api.adminPhotos(),
       api.messages(),
       api.adminAbout(),
+      api.adminProgress(),
     ])
     articles.value = articleData
     moments.value = momentData
@@ -242,6 +267,7 @@ async function loadAll() {
     photos.value = photoData
     messages.value = messageData
     applyAbout(aboutData)
+    applyProgress(progressData)
     openArticleFromQuery()
   } catch (e) {
     error.value = e instanceof Error ? e.message : '内容加载失败。'
@@ -283,6 +309,110 @@ function applyAbout(data: AboutData) {
 
 async function refreshAbout() {
   applyAbout(await api.adminAbout())
+}
+
+function applyProgress(data: ProgressData) {
+  Object.assign(progressProfile, data.profile)
+  progressEntries.value = data.entries
+}
+
+async function refreshProgress() {
+  applyProgress(await api.adminProgress())
+}
+
+function nextProgressRound(subject: string): number {
+  const rounds = progressEntries.value
+    .filter((entry) => !subject || entry.subject === subject)
+    .map((entry) => Number(entry.round) || 0)
+  return Math.max(0, ...rounds) + 1
+}
+
+function resetProgress() {
+  const subject = progressProfile.subjects.split(/[·,，/、]/)[0]?.trim() || '数学二'
+  Object.assign(progressForm, {
+    id: null,
+    studyDate: localToday(),
+    title: '',
+    subject,
+    round: nextProgressRound(subject),
+    note: '',
+    completed: true,
+  })
+}
+
+function newProgress() {
+  resetProgress()
+  progressEditing.value = true
+}
+
+function editProgress(entry: StudyProgress) {
+  Object.assign(progressForm, {
+    id: entry.id,
+    studyDate: entry.studyDate,
+    title: entry.title,
+    subject: entry.subject,
+    round: entry.round,
+    note: entry.note || '',
+    completed: entry.completed,
+  })
+  progressEditing.value = true
+}
+
+async function saveProgressProfile() {
+  if (!progressProfile.examCode.trim()) {
+    notify('目标代码不能为空。', 'warn')
+    return
+  }
+  saving.value = true
+  try {
+    const { id: _ignored, ...payload } = progressProfile as ProgressProfilePayload & { id?: number }
+    await api.updateProgressProfile(payload)
+    notify('考研目标已保存。')
+    await refreshProgress()
+  } catch (e) {
+    notify(e instanceof Error ? e.message : '保存失败。', 'warn')
+  } finally {
+    saving.value = false
+  }
+}
+
+async function saveProgress() {
+  if (!progressForm.title.trim()) {
+    notify('完成内容不能为空。', 'warn')
+    return
+  }
+  saving.value = true
+  const payload: ProgressEntryPayload = {
+    studyDate: progressForm.studyDate || localToday(),
+    title: progressForm.title.trim(),
+    subject: progressForm.subject.trim(),
+    round: Math.max(0, Number(progressForm.round) || 0),
+    note: progressForm.note.trim(),
+    completed: progressForm.completed,
+  }
+  try {
+    if (progressForm.id) await api.updateProgress(progressForm.id, payload)
+    else await api.createProgress(payload)
+    notify('考研进度已保存。')
+    progressEditing.value = false
+    resetProgress()
+    await refreshProgress()
+  } catch (e) {
+    notify(e instanceof Error ? e.message : '保存失败。', 'warn')
+  } finally {
+    saving.value = false
+  }
+}
+
+async function deleteProgress(entry: StudyProgress) {
+  if (!window.confirm(`确定删除「${entry.title}」这条记录吗？`)) return
+  try {
+    await api.deleteProgress(entry.id)
+    notify('考研进度已删除。')
+    await refreshProgress()
+  } catch (e) {
+    notify(e instanceof Error ? e.message : '删除失败。', 'warn')
+  }
 }
 
 async function saveAboutProfile() {
@@ -1025,6 +1155,70 @@ onMounted(() => {
             <div v-else class="admin-empty glass-card"><PenLine :size="24" /><h3>还没有随笔</h3><p>写一条短一点的记录。</p></div>
           </section>
 
+          <!-- 考研进度 -->
+          <section v-else-if="activeTab === 'progress'">
+            <div class="admin-toolbar">
+              <div><p class="eyebrow">KAOYAN LOG</p><h2>考研进度</h2><p>记录今天完成了什么、完成到第几轮。院校信息不会出现在页面上。</p></div>
+              <div class="toolbar-actions">
+                <button class="btn btn-ghost" type="button" @click="refreshProgress"><RefreshCw :size="14" /> 刷新</button>
+                <button class="btn btn-primary" type="button" @click="newProgress"><Plus :size="14" /> 新建记录</button>
+              </div>
+            </div>
+
+            <div class="editor-card glass-card">
+              <div class="editor-head"><h3>考试目标</h3><span class="editor-hint">只显示代码和科目，不显示学校</span></div>
+              <div class="form-grid">
+                <label class="field"><span>目标代码</span><input v-model="progressProfile.examCode" type="text" maxlength="20" placeholder="22408" /></label>
+                <label class="field"><span>考试科目</span><input v-model="progressProfile.subjects" type="text" maxlength="200" placeholder="数学二 · 英语二 · 408" /></label>
+                <label class="field span-2"><span>页面寄语</span><input v-model="progressProfile.motto" type="text" maxlength="300" /></label>
+              </div>
+              <div class="editor-actions">
+                <button class="btn btn-primary" type="button" :disabled="saving" @click="saveProgressProfile"><Save :size="14" /> 保存目标</button>
+              </div>
+            </div>
+
+            <div v-if="progressEditing" class="editor-card glass-card">
+              <div class="editor-head">
+                <h3>{{ progressForm.id ? '编辑考研进度' : '新建考研进度' }}</h3>
+                <button type="button" class="icon-close" @click="progressEditing = false; resetProgress()"><X :size="17" /></button>
+              </div>
+              <div class="form-grid">
+                <label class="field"><span>学习日期</span><input v-model="progressForm.studyDate" type="date" /></label>
+                <label class="field"><span>科目</span><input v-model="progressForm.subject" type="text" maxlength="40" placeholder="数学二" /></label>
+                <label class="field span-2"><span>完成内容 *</span><input v-model="progressForm.title" type="text" maxlength="160" placeholder="例如：红宝书第 23 轮完成" /></label>
+                <label class="field"><span>完成轮次</span><input v-model.number="progressForm.round" type="number" min="0" max="9999" /></label>
+                <div class="field checkbox-field">
+                  <span>状态</span>
+                  <label class="inline-check"><input v-model="progressForm.completed" type="checkbox" /> 已完成</label>
+                </div>
+                <label class="field span-2"><span>备注（可选）</span><textarea v-model="progressForm.note" rows="3" placeholder="记录一点今天的感受，或者下一步计划。"></textarea></label>
+              </div>
+              <div class="editor-actions">
+                <button class="btn btn-ghost" type="button" @click="progressEditing = false; resetProgress()">取消</button>
+                <button class="btn btn-primary" type="button" :disabled="saving" @click="saveProgress"><Save :size="14" /> 保存记录</button>
+              </div>
+            </div>
+
+            <div v-if="progressEntries.length" class="admin-list">
+              <article v-for="entry in progressEntries" :key="entry.id" class="admin-row progress-admin-row">
+                <div class="progress-admin-date">
+                  <strong>{{ entry.studyDate?.slice(5).replace('-', '.') }}</strong>
+                  <span>{{ entry.completed ? '完成' : '进行中' }}</span>
+                </div>
+                <div class="admin-row-copy">
+                  <h3>{{ entry.title }}</h3>
+                  <p>{{ entry.subject }} · 第 {{ entry.round }} 轮 · {{ relativeTime(entry.createdAt) }}</p>
+                  <p v-if="entry.note" class="progress-admin-note">{{ entry.note }}</p>
+                </div>
+                <div class="row-actions">
+                  <button type="button" class="row-btn" @click="editProgress(entry)"><Pencil :size="14" /> 编辑</button>
+                  <button type="button" class="row-btn danger" @click="deleteProgress(entry)"><Trash2 :size="14" /> 删除</button>
+                </div>
+              </article>
+            </div>
+            <div v-else class="admin-empty glass-card"><GraduationCap :size="24" /><h3>还没有考研记录</h3><p>发布第一条今天完成的进度。</p></div>
+          </section>
+
           <!-- 友链 -->
           <section v-else-if="activeTab === 'friends'">
             <div class="admin-toolbar">
@@ -1318,12 +1512,46 @@ onMounted(() => {
   color: #8ba2aa;
 }
 
+.editor-hint {
+  font-size: 10px;
+  color: #9aadb3;
+}
+
 .about-subhead {
   margin: 20px 0 10px;
   padding-top: 12px;
   border-top: 1px dashed rgba(48, 112, 131, 0.14);
   font-size: 13px;
   color: #245563;
+}
+
+.progress-admin-row {
+  align-items: flex-start;
+}
+
+.progress-admin-date {
+  width: 62px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2px;
+  color: #a1763d;
+}
+
+.progress-admin-date strong {
+  font: 20px/1.2 'Times New Roman', serif;
+}
+
+.progress-admin-date span {
+  margin-top: 3px;
+  font-size: 9px;
+  color: #9aadb3;
+}
+
+.progress-admin-note {
+  color: #8ba2aa !important;
+  font-size: 10.5px !important;
 }
 
 .checkbox-field {
