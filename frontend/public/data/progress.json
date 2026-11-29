@@ -1,9 +1,50 @@
 {
   "profile": {
     "id": 1,
-    "examCode": "22408",
-    "subjects": "数学二 · 英语二 · 408",
+    "examCode": "085410",
+    "subjects": "政治 · 数学二 · 英语二 · 408",
     "motto": "把每一天的进度，攒成上岸的路。"
   },
-  "entries": []
+  "entries": [
+    {
+      "id": 8,
+      "studyDate": "2026-11-29",
+      "title": "英语四级真题核心词汇·复习",
+      "subject": "英语二",
+      "round": 2,
+      "note": "",
+      "completed": false,
+      "createdAt": "2026-11-29T05:55:08.787618Z"
+    },
+    {
+      "id": 6,
+      "studyDate": "2026-11-28",
+      "title": "英语四级真题核心词汇·学习",
+      "subject": "英语二",
+      "round": 1,
+      "note": "",
+      "completed": true,
+      "createdAt": "2026-11-29T05:53:23.631584Z"
+    },
+    {
+      "id": 7,
+      "studyDate": "2026-11-23",
+      "title": "数学0基础高数加线代习题册刷题",
+      "subject": "数学二",
+      "round": 2,
+      "note": "",
+      "completed": false,
+      "createdAt": "2026-11-29T05:54:23.800495Z"
+    },
+    {
+      "id": 5,
+      "studyDate": "2026-11-22",
+      "title": "数学0基础高数加线代课程完结",
+      "subject": "数学二",
+      "round": 1,
+      "note": "",
+      "completed": true,
+      "createdAt": "2026-11-29T05:51:58.814247Z"
+    }
+  ]
 }
