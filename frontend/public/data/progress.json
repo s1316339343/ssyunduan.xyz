@@ -7,6 +7,16 @@
   },
   "entries": [
     {
+      "id": 5,
+      "studyDate": "2026-11-30",
+      "title": "数学0基础高数加线代课程加习题册练习完结",
+      "subject": "数学二",
+      "round": 1,
+      "note": "",
+      "completed": true,
+      "createdAt": "2026-11-29T05:51:58.814247Z"
+    },
+    {
       "id": 8,
       "studyDate": "2026-11-29",
       "title": "英语四级真题核心词汇·复习",
@@ -25,26 +35,6 @@
       "note": "",
       "completed": true,
       "createdAt": "2026-11-29T05:53:23.631584Z"
-    },
-    {
-      "id": 7,
-      "studyDate": "2026-11-23",
-      "title": "数学0基础高数加线代习题册刷题",
-      "subject": "数学二",
-      "round": 2,
-      "note": "",
-      "completed": false,
-      "createdAt": "2026-11-29T05:54:23.800495Z"
-    },
-    {
-      "id": 5,
-      "studyDate": "2026-11-22",
-      "title": "数学0基础高数加线代课程完结",
-      "subject": "数学二",
-      "round": 1,
-      "note": "",
-      "completed": true,
-      "createdAt": "2026-11-29T05:51:58.814247Z"
     }
   ]
 }
