@@ -85,7 +85,7 @@ function updateLiquid(animate = false) {
     window.clearTimeout(liquidTimer)
     liquidTimer = window.setTimeout(() => {
       liquidMoving.value = false
-    }, 230)
+    }, 460)
   } else if (!animate) {
     liquidMoving.value = false
   }

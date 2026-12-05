@@ -234,7 +234,7 @@ function createScene(THREE: any, canvas: HTMLCanvasElement): () => void {
         depthWrite: false,
       }),
     )
-    sleepingZzz.position.set(-6.3, terrainHeight(-6.3, -0.8) + 2.05, -0.8)
+    sleepingZzz.position.set(-7.2, terrainHeight(-7.2, -1.3) + 1.95, -1.3)
     sleepingZzz.scale.set(1.25, 0.94, 1)
     scene.add(sleepingZzz)
   }
@@ -439,7 +439,7 @@ function createScene(THREE: any, canvas: HTMLCanvasElement): () => void {
     cat.scale.y = catBaseScale * (1 + Math.sin(time * 0.65) * 0.012)
     cat.scale.x = catBaseScale * (1 + Math.sin(time * 0.65 + 0.8) * 0.008)
     if (sleepingZzz) {
-      sleepingZzz.position.y = terrainHeight(-6.3, -0.8) + 2.05 + Math.sin(time * 0.7) * 0.05
+      sleepingZzz.position.y = terrainHeight(-7.2, -1.3) + 1.95 + Math.sin(time * 0.7) * 0.05
       sleepingZzz.material.opacity = 0.42 + Math.sin(time * 0.7) * 0.08
     }
 
