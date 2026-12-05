@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   BarChart3,
@@ -33,14 +33,6 @@ const searchOpen = ref(false)
 const query = ref('')
 const userMenu = ref(false)
 const searchInput = ref<HTMLInputElement | null>(null)
-const navDesktop = ref<HTMLElement | null>(null)
-const liquidMoving = ref(false)
-const liquidStyle = reactive({
-  left: '0px',
-  width: '0px',
-  opacity: 0,
-})
-let liquidTimer: number | undefined
 
 const nav = [
   { label: '主页', to: '/', icon: Home, color: '#2fa8c9' },
@@ -57,38 +49,6 @@ const nav = [
 function isActive(to: string) {
   if (to === '/') return route.path === '/'
   return route.path === to || route.path.startsWith(`${to}/`)
-}
-
-function updateLiquid(animate = false) {
-  const navEl = navDesktop.value
-  if (!navEl) return
-  const active = navEl.querySelector<HTMLElement>('.nav-link.active')
-  if (!active || active.offsetParent === null) {
-    liquidStyle.opacity = 0
-    return
-  }
-
-  const navRect = navEl.getBoundingClientRect()
-  const activeRect = active.getBoundingClientRect()
-  const nextLeft = Math.round(activeRect.left - navRect.left)
-  const nextWidth = Math.round(activeRect.width)
-  const moved =
-    Math.abs(parseFloat(liquidStyle.left) - nextLeft) > 1 ||
-    Math.abs(parseFloat(liquidStyle.width) - nextWidth) > 1
-
-  liquidStyle.left = `${nextLeft}px`
-  liquidStyle.width = `${nextWidth}px`
-  liquidStyle.opacity = 1
-
-  if (animate && moved) {
-    liquidMoving.value = true
-    window.clearTimeout(liquidTimer)
-    liquidTimer = window.setTimeout(() => {
-      liquidMoving.value = false
-    }, 460)
-  } else if (!animate) {
-    liquidMoving.value = false
-  }
 }
 
 function submitSearch() {
@@ -131,31 +91,15 @@ function onDocumentClick(event: MouseEvent) {
 
 watch(
   () => route.fullPath,
-  async () => {
+  () => {
     menuOpen.value = false
     searchOpen.value = false
     userMenu.value = false
-    await nextTick()
-    updateLiquid(true)
   },
 )
 
-function onResize() {
-  updateLiquid()
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  window.addEventListener('resize', onResize)
-  nextTick(() => updateLiquid())
-  document.fonts?.ready.then(() => updateLiquid())
-})
-
-onUnmounted(() => {
-  document.removeEventListener('click', onDocumentClick)
-  window.removeEventListener('resize', onResize)
-  window.clearTimeout(liquidTimer)
-})
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <template>
@@ -169,8 +113,7 @@ onUnmounted(() => {
         静态展示
       </button>
 
-      <nav ref="navDesktop" class="nav-desktop" aria-label="主导航">
-        <span class="nav-liquid" :class="{ moving: liquidMoving }" :style="liquidStyle" aria-hidden="true"></span>
+      <nav class="nav-desktop" aria-label="主导航">
         <RouterLink
           v-for="item in nav"
           :key="item.to"
@@ -277,31 +220,21 @@ onUnmounted(() => {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  padding: 10px 16px 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  pointer-events: none;
+  background: linear-gradient(180deg, rgba(250, 254, 255, 0.88), rgba(247, 253, 255, 0.62));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 10px 40px rgba(39, 107, 133, 0.08);
 }
 
 .nav-shell {
-  pointer-events: auto;
   max-width: 1380px;
   margin: 0 auto;
-  height: 64px;
-  padding: 0 20px;
+  height: 66px;
+  padding: 0 22px;
   display: flex;
   align-items: center;
   gap: 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.2) 52%, rgba(255, 255, 255, 0.42));
-  box-shadow:
-    0 18px 46px rgba(22, 78, 91, 0.13),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(24px) saturate(1.35);
-  -webkit-backdrop-filter: blur(24px) saturate(1.35);
 }
 
 .logo-link {
@@ -328,74 +261,18 @@ onUnmounted(() => {
 }
 
 .nav-desktop {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 1px;
   margin: 0 auto;
-  isolation: isolate;
-}
-
-.nav-liquid {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  z-index: 0;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.92), transparent 62%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(205, 243, 240, 0.24));
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -7px 14px rgba(31, 107, 118, 0.08),
-    0 8px 20px rgba(30, 100, 112, 0.16);
-  backdrop-filter: blur(14px) saturate(1.45);
-  -webkit-backdrop-filter: blur(14px) saturate(1.45);
-  transform: translateY(-50%) scaleX(1);
-  transform-origin: center;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    left 0.58s cubic-bezier(0.2, 1.28, 0.32, 1),
-    width 0.58s cubic-bezier(0.2, 1.28, 0.32, 1),
-    transform 0.38s cubic-bezier(0.2, 1.45, 0.35, 1),
-    opacity 0.2s ease;
-}
-
-.nav-liquid::before {
-  content: '';
-  position: absolute;
-  left: 13%;
-  right: 13%;
-  top: 2px;
-  height: 9px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent);
-  opacity: 0.75;
-}
-
-.nav-liquid::after {
-  content: '';
-  position: absolute;
-  inset: 6px 12px auto;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.9);
-}
-
-.nav-liquid.moving {
-  transform: translateY(-50%) scaleX(1.13);
 }
 
 .nav-link {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 8px 10px;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
   color: #335765;
@@ -403,21 +280,20 @@ onUnmounted(() => {
   transition:
     background 0.22s ease,
     color 0.22s ease,
-    filter 0.22s ease;
+    transform 0.22s ease;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.18);
-  color: #123f4b;
-  filter: brightness(1.05);
+  background: rgba(255, 255, 255, 0.7);
+  color: #0e3d4d;
+  transform: translateY(-1px);
 }
 
 .nav-link.active {
-  background: transparent;
-  color: #0b3743;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0d3a49;
+  box-shadow: 0 6px 16px rgba(43, 118, 143, 0.14);
 }
 
 .nav-icon {
@@ -621,17 +497,10 @@ onUnmounted(() => {
 
 .mobile-drawer {
   display: none;
-  pointer-events: auto;
-  margin: 8px auto 0;
-  max-width: 1380px;
   padding: 10px 18px 20px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(250, 254, 255, 0.76);
-  box-shadow: 0 20px 45px rgba(22, 78, 91, 0.16);
-  backdrop-filter: blur(24px) saturate(1.35);
-  -webkit-backdrop-filter: blur(24px) saturate(1.35);
-  max-height: calc(100vh - 88px);
+  background: rgba(250, 254, 255, 0.98);
+  border-top: 1px solid rgba(26, 91, 113, 0.08);
+  max-height: calc(100vh - 66px);
   overflow: auto;
 }
 
@@ -698,14 +567,10 @@ onUnmounted(() => {
 }
 
 @media (max-width: 560px) {
-  .site-header {
-    padding: 8px 8px 0;
-  }
   .nav-shell {
     padding: 0 12px;
     gap: 6px;
     height: 60px;
-    border-radius: 17px;
   }
   .hide-sm {
     display: none;

@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Sparkles,
 } from 'lucide-vue-next'
+import PondScene from '../components/PondScene.vue'
 import AvatarArt from '../components/AvatarArt.vue'
 import ArticleCard from '../components/ArticleCard.vue'
 import { api } from '../api/client'
@@ -83,6 +84,8 @@ onUnmounted(() => {
 <template>
   <div class="home">
     <section class="hero">
+      <PondScene :wave="false" />
+
       <div class="hero-inner">
         <div class="hero-badge">
           <span class="badge-halo"></span>
@@ -142,6 +145,9 @@ onUnmounted(() => {
         <RouterLink to="/guestbook" aria-label="留言板"><MessageCircle :size="15" /></RouterLink>
       </div>
 
+      <svg class="hero-wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 66 C150 18 300 70 470 80 C650 90 760 34 940 44 C1120 54 1280 102 1430 88 C1500 82 1550 64 1600 52 L1600 120 L0 120Z" fill="#f7fdff" />
+      </svg>
     </section>
 
     <div class="home-body">
@@ -230,7 +236,6 @@ onUnmounted(() => {
 <style scoped>
 .home {
   position: relative;
-  z-index: 1;
 }
 
 .hero {
@@ -240,7 +245,6 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 96px 18px 44px;
   overflow: hidden;
   color: #f4fffb;
 }
@@ -248,18 +252,9 @@ onUnmounted(() => {
 .hero-inner {
   position: relative;
   z-index: 2;
-  width: min(760px, calc(100% - 6px));
-  padding: 38px 46px 34px;
+  width: min(720px, calc(100% - 42px));
+  padding: 110px 0 130px;
   text-align: center;
-  border-radius: 28px;
-  border: 1px solid rgba(238, 255, 249, 0.28);
-  background:
-    linear-gradient(138deg, rgba(7, 54, 58, 0.23), rgba(255, 255, 255, 0.13) 52%, rgba(7, 54, 58, 0.14));
-  box-shadow:
-    0 26px 70px rgba(8, 47, 48, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(17px) saturate(1.18);
-  -webkit-backdrop-filter: blur(18px) saturate(1.22);
   animation: riseIn 0.9s ease both;
 }
 
@@ -360,8 +355,7 @@ onUnmounted(() => {
   font-size: 13.5px;
   line-height: 2;
   letter-spacing: 0.7px;
-  color: rgba(239, 255, 250, 0.9);
-  text-shadow: 0 2px 14px rgba(8, 45, 45, 0.3);
+  color: rgba(224, 250, 242, 0.78);
 }
 
 .quote-card {
@@ -521,36 +515,18 @@ onUnmounted(() => {
 
 .home-body {
   position: relative;
-  z-index: 1;
-  padding-top: 18px;
-  background: linear-gradient(180deg, rgba(244, 253, 248, 0.02), rgba(244, 253, 248, 0.12));
+  padding-top: 10px;
+  background: linear-gradient(180deg, #f7fdff 0, rgba(247, 253, 255, 0.86) 120px, rgba(247, 253, 255, 0) 380px);
 }
 
 .recent-section {
   padding-top: 26px;
 }
 
-.recent-section .section-head {
-  padding: 17px 21px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 16px 38px rgba(27, 92, 103, 0.1);
-  backdrop-filter: blur(16px) saturate(1.15);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-}
-
 .recent-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-}
-
-.recent-grid :deep(.post-card) {
-  background: rgba(255, 255, 255, 0.68);
-  border-color: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(15px) saturate(1.1);
-  -webkit-backdrop-filter: blur(15px) saturate(1.1);
 }
 
 .recent-skeleton {
@@ -720,11 +696,8 @@ onUnmounted(() => {
   color: #f6fffc;
   background:
     radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.24), transparent 30%),
-    linear-gradient(120deg, rgba(15, 85, 101, 0.8), rgba(46, 144, 163, 0.72) 58%, rgba(101, 190, 193, 0.68));
-  border: 1px solid rgba(237, 255, 250, 0.28);
+    linear-gradient(120deg, #14657a, #2f9db4 58%, #76ccd2);
   box-shadow: 0 22px 54px rgba(21, 104, 126, 0.24);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .cta-card::after {
@@ -833,32 +806,11 @@ onUnmounted(() => {
 }
 
 @media (max-width: 620px) {
-  .hero {
-    padding: 82px 12px 30px;
-  }
   .hero-inner {
-    width: 100%;
-    padding: 26px 20px 24px;
-    border-radius: 22px;
-    background:
-      linear-gradient(138deg, rgba(7, 54, 58, 0.42), rgba(255, 255, 255, 0.1) 52%, rgba(7, 54, 58, 0.3));
-  }
-  .hero-badge {
-    width: 74px;
-    height: 74px;
-    margin-bottom: 17px;
-  }
-  .badge-face {
-    top: 8px;
-    width: 34px;
-    height: 34px;
-  }
-  .badge-name {
-    margin-top: 22px;
-    font-size: 13px;
+    padding-top: 94px;
+    padding-bottom: 110px;
   }
   .hero-title {
-    font-size: 31px;
     letter-spacing: 2px;
   }
   .hero-eyebrow {
@@ -868,23 +820,12 @@ onUnmounted(() => {
   }
   .hero-sub {
     font-size: 12.5px;
-    line-height: 1.9;
   }
   .hide-mobile {
     display: none;
   }
   .quote-card {
-    margin-top: 22px;
-    padding: 15px 16px 12px;
-  }
-  .quote-text {
-    font-size: 12.5px;
-  }
-  .scroll-cue {
-    margin-top: 24px;
-  }
-  .recent-section .section-head {
-    padding: 14px 16px;
+    margin-top: 26px;
   }
   .recent-grid {
     grid-template-columns: 1fr;
@@ -910,9 +851,6 @@ onUnmounted(() => {
     flex-direction: column;
     align-items: flex-start;
     padding: 26px;
-  }
-  :global(.float-tools) {
-    display: none !important;
   }
 }
 </style>
